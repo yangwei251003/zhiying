@@ -1,16 +1,13 @@
 import Link from "next/link";
-import { Zap, Github, Mail } from "lucide-react";
+import { Zap, Github } from "lucide-react";
 
 const footerLinks = {
   product: [
     { label: "知识库搭建", href: "/start" },
-    { label: "岗位匹配", href: "/match" },
-    { label: "简历生成", href: "#" },
-    { label: "学习路径", href: "#" },
+    { label: "岗位匹配", href: "/match/new" },
   ],
   resources: [
     { label: "关于职映", href: "/about" },
-    { label: "帮助中心", href: "/help" },
     { label: "隐私政策", href: "/privacy" },
     { label: "用户协议", href: "/terms" },
   ],
@@ -77,16 +74,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <a
-                  href="mailto:hello@zhiying.app"
-                  className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-200"
-                >
-                  <Mail className="h-4 w-4" />
-                  hello@zhiying.app
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/zhiying-app"
+                  href="https://github.com/yangwei251003/zhiying"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors duration-200"
