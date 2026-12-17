@@ -21,6 +21,16 @@ jobs:
       - name: Verify walkthrough page files
         run: node scripts/check-guide.mjs
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assemble independent previews
+        run: |
+          cd apps/zhiying-vite-prototype
+          npm ci
+          node --test scripts/test-evidence.mjs
+          VITE_BASE_PATH=/zhiying/sandbox/ npm run build
+          cp -R dist ../../docs/site/sandbox
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: docs/site

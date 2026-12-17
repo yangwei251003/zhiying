@@ -6,6 +6,15 @@
 
 ![本轮真实生产构建首页](docs/site/assets/product.png)
 
+## 独立模块与案例
+
+各目录保留自己的源码、使用说明及许可。请在所选子目录中安装依赖、运行或测试，避免混用环境和本地数据。
+
+- [zhiying-vite-prototype](apps/zhiying-vite-prototype/) · [打开在线演示](https://yangwei251003.github.io/zhiying/sandbox/)　职映独立Vite原型：六路由、简历编辑与本地知识库，固定演示反馈，附Pages体验。
+
+[打开证据评分试算](https://yangwei251003.github.io/zhiying/sandbox/#/ai-match) · [查看九步导览](https://yangwei251003.github.io/zhiying/)。沙盘使用本机样例，不连接真实账号。
+
+
 ## 当前状态
 
 开发中的 Next.js 全栈项目。Pages 提供静态项目导览、真实截图和源码运行入口。完整的认证、知识库、模型生成与数据库写入，需要自行部署服务并配置 Supabase/智谱接口；Pages 无法运行这些后端。
