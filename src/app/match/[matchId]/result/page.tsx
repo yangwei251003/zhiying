@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -16,9 +16,9 @@ import {
   ArrowLeft,
   FileDown,
   BookOpen,
-  Loader2,
+
 } from "lucide-react";
-import { XiaojingThinkingMascot } from "@/components/motion/xiaojing-mascot";
+
 
 const mockResult = {
   job_title: "电力系统工程师",
@@ -84,39 +84,18 @@ export default function MatchResultPage() {
   const params = useParams();
   const router = useRouter();
   const matchId = params.matchId as string;
-  const [loading, setLoading] = useState(true);
-  const [result, setResult] = useState<typeof mockResult | null>(null);
-
-  useEffect(() => {
-    // 模拟轮询 + 拉取结果
-    const timer = setTimeout(() => {
-      setResult(mockResult);
-      setLoading(false);
-    }, 1200);
-    return () => clearTimeout(timer);
-  }, [matchId]);
-
-  if (loading || !result) {
-    return (
-      <div className="min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center gap-4">
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center animate-pulse">
-          <XiaojingThinkingMascot size={72} />
-        </div>
-        <div className="text-center">
-          <p className="text-sm font-medium text-neutral-700">职映小镜正在分析中...</p>
-          <p className="text-xs text-neutral-400 mt-1">
-            解析岗位 JD → 三分组匹配 → 9 维度客观评价
-          </p>
-        </div>
-        <Loader2 className="h-5 w-5 text-primary-500 animate-spin" />
-      </div>
-    );
+  if (matchId !== "demo") {
+    return <div className="mx-auto max-w-xl p-8">
+      <h1>此链接没有可读取的分析记录</h1>
+      <Link href="/match/new" className="underline">前往岗位证据台重新核对</Link>
+    </div>;
   }
+  const result = mockResult;
 
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-transparent py-8">
       <div className="container-page mx-auto px-4 md:px-8 max-w-5xl space-y-6">
-        {/* 顶部：岗位信息 */}
+        <p className="font-semibold">固定模拟报告 · 未读取你的经历，以下评价与薪资仅为示例。<Link className="underline" href="/match/new">核对我的岗位</Link></p>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}

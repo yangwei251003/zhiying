@@ -88,3 +88,7 @@ GitHub Pages只发布静态项目导览，完整Next.js服务和模型接口并�
 如需自行部署，在仓库变量配置`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID`、`ZHIPU_BASE_URL`和`ZHIPU_MODEL`，私密`VERCEL_TOKEN`及`ZHIPU_API_KEY`仅放GitHub Secrets。工作流先检查名称是否齐全，不打印值；不要把账号、令牌或私有配置写入源码。模型名称和服务可用性以你自己的服务商权益为准。
 
 本次只修复未授权/未配置时的执行条件并移除硬编码部署目标；没有登录Vercel、创建云端项目、调用模型或验证真实后端部署。历史失败仍保留为真实记录，默认跳过不等同部署成功。数据库迁移继续只在显式`--apply`时读取私有`DATABASE_URL`，既有凭据守卫保持。
+
+## 岗位证据台
+
+[在线核对](https://yangwei251003.github.io/zhiying/evidence/) 与 Next.js 的 /match/new 共用 docs/site/evidence。每行一条，去重后按行分配编号，最多各 100 条；修改原文须重新关联。仅手动确认，不上传，不读云端知识库，刷新清空。旧截图上传和模拟轮询已移出输入流程，模拟报告仅在 /match/demo/result。
